@@ -77,7 +77,7 @@
       assign product_badge_codes = product_badge_codes | append: 'preorder,'
       assign is_preorder_card = true
     endif
-    unless product.available
+    unless product.available or is_coming_soon_card
       assign product_badge_codes = product_badge_codes | append: 'soldout,'
     endunless
 
@@ -148,7 +148,10 @@
       endif
     endif
 
-    if is_preorder_card
+    if is_coming_soon_card
+      assign quick_add_label = 'Coming Soon'
+      assign quick_add_attributes = 'name="add" disabled="disabled"'
+    elsif is_preorder_card
       assign quick_add_label = 'Pre-Order'
       assign quick_add_attributes = 'name="add"'
     elsif product.available == false

@@ -611,7 +611,8 @@ function animateMediaReveal(element, options) {
       if (!variantReinforcement || !option) return;
 
       const variantTitle = option.dataset.variantTitle || option.textContent.trim().replace(/\s*-\s*Sold out$/, '');
-      variantReinforcement.textContent = 'Selected: ' + variantTitle + (isAvailable ? ' · In stock' : ' · Sold out');
+      const isComingSoon = productRoot.dataset.comingSoon === 'true';
+      variantReinforcement.textContent = 'Selected: ' + variantTitle + (isComingSoon ? ' · Coming Soon' : (isAvailable ? ' · In stock' : ' · Sold out'));
     }
 
     function syncSelectedVariantLabel(option) {

@@ -259,7 +259,9 @@
         endif
         assign selected_option_summary = selected_variant.options.first | default: selected_variant.title
         assign variant_reinforcement_text = 'Selected: ' | append: selected_variant.title
-        if selected_variant.available
+        if is_coming_soon
+          assign variant_reinforcement_text = variant_reinforcement_text | append: ' · Coming Soon'
+        elsif selected_variant.available
           assign variant_reinforcement_text = variant_reinforcement_text | append: ' · ' | append: t_in_stock
         else
           assign variant_reinforcement_text = variant_reinforcement_text | append: ' · ' | append: t_sold_out
@@ -1760,7 +1762,7 @@
       var rein = root.querySelector('[data-product-variant-reinforcement]');
       if (rein) {
         var vt = (match.options || []).join(' / ');
-        rein.textContent = 'Selected: ' + vt + ' · ' + (match.available ? 'In stock' : 'Sold out');
+        rein.textContent = 'Selected: ' + vt + ' · ' + (root.dataset.comingSoon === 'true' ? 'Coming Soon' : (match.available ? 'In stock' : 'Sold out'));
       }
     }
 
