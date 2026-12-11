@@ -12,7 +12,7 @@
     "main": {
       "type": "shipping-returns",
       "settings": {
-        "hero_heading": "Fast Shipping.<br>Easy Returns.",
+        "hero_heading": "Fast Shipping<br>Easy Returns",
         "hero_subheading": "Free shipping on all US orders over $90. 30-day hassle-free returns. 1–2 year limited warranty depending on product.",
         "cta_primary_label": "Start a Return",
         "cta_primary_url": "",

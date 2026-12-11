@@ -28,7 +28,7 @@
       <span aria-current="page">Shipping &amp; Returns</span>
     </nav>
     <p class="page-hero__kicker"><span class="page-hero__pulse" aria-hidden="true"></span>Shipping &amp; Returns</p>
-    <h1 class="page-hero__heading">{{ section.settings.hero_heading | default: "Fast Shipping.<br>Easy Returns." }}</h1>
+    <h1 class="page-hero__heading">{{ section.settings.hero_heading | default: "Fast Shipping<br>Easy Returns" }}</h1>
     {%- assign sr_sub = section.settings.hero_subheading | default: 'Free shipping on all US orders over $90. 30-day hassle-free returns. 1–2 year limited warranty depending on product.' -%}
     {%- if sr_sub != blank -%}<p class="page-hero__subheading">{{ sr_sub }}</p>{%- endif -%}
     <div class="page-hero__actions">
@@ -274,7 +274,7 @@
       "type": "textarea",
       "id": "hero_heading",
       "label": "Heading (HTML allowed)",
-      "default": "Fast Shipping.<br>Easy Returns."
+      "default": "Fast Shipping<br>Easy Returns"
     },
     {
       "type": "textarea",
