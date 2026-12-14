@@ -40,6 +40,6 @@
       }
     },
     "setup_offer_enabled": true,
-    "setup_offer_preview": true
+    "setup_offer_preview": false
   }
 }
