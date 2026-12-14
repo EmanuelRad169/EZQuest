@@ -13,8 +13,7 @@
   {%- assign tier_one_quantity = settings.setup_offer_tier_1_quantity | default: 2 -%}
   {%- assign tier_two_quantity = settings.setup_offer_tier_2_quantity | default: 4 -%}
   {%- capture paired_handles -%}{%- for line in cart.items -%}{% render 'setup-offer-map', product_handle: line.product.handle %}|{%- endfor -%}{%- endcapture -%}
-  {%- assign browse_handles = '65w-gan-usb-c-pd-wall-charger|duraguard-usb-c-right-angled-charge-sync-100w-1-2-meter-cable|high-speed-hdmi-premium-certified-4k-60hz-cable|ultimatepower-120w-gan-usb-c-pd-wall-charger|ultra-hd-high-speed-certified-hdmi-8k-60hz-cable' -%}
-  {%- assign mapping = paired_handles | append: browse_handles | split: '|' | uniq -%}
+  {%- assign mapping = paired_handles | split: '|' | uniq -%}
   {%- capture cards -%}
       {%- for handle in mapping -%}
         {%- if shown >= 3 -%}{%- break -%}{%- endif -%}
@@ -43,7 +42,7 @@
         {%- endunless -%}
       {%- endfor -%}
   {%- endcapture -%}
-  {%- if eligible_count > 0 -%}
+  {%- if eligible_count > 0 and shown > 0 -%}
     <section class="setup-offer" aria-label="Complete your setup" data-setup-offer>
       
       <h2>Complete Your Setup</h2>
