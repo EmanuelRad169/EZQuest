@@ -18,10 +18,11 @@
       "settings": {
         "background_color": "#020617",
         "overlay_opacity": 35,
-        "height": 220,
+        "height": 240,
         "heading": "Your Cart",
         "subheading": "Review Your Items Before Checkout.",
-        "kicker": "Cart"
+        "kicker": "",
+        "show_trust": false
       }
     }
   },

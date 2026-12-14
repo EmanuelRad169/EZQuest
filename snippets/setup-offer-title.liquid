@@ -1,0 +1,8 @@
+{%- case product.handle -%}
+{%- when '65w-gan-usb-c-pd-wall-charger' -%}65W GaN Charger
+{%- when 'duraguard-usb-c-right-angled-charge-sync-100w-1-2-meter-cable' -%}100W USB-C Cable · 1.2m
+{%- when 'high-speed-hdmi-premium-certified-4k-60hz-cable' -%}4K HDMI Cable · 2m
+{%- when 'ultimatepower-120w-gan-usb-c-pd-wall-charger' -%}120W GaN Charger
+{%- when 'ultra-hd-high-speed-certified-hdmi-8k-60hz-cable' -%}8K HDMI Cable
+{%- else -%}{{ product.title | escape }}
+{%- endcase -%}

@@ -1,0 +1,74 @@
+{% comment %}Reviewed pairings appear first; additional accessories are optional browsing choices, not compatibility claims.{% endcomment %}
+{%- if settings.setup_offer_enabled -%}
+  {%- assign seen = '|' -%}
+  {%- assign shown = 0 -%}
+  {%- capture eligible_output -%}{% render 'setup-offer-eligible' %}{%- endcapture -%}
+  {%- assign eligible_handles = eligible_output | strip | split: '|' -%}
+  {%- assign eligible_count = 0 -%}
+  {%- for line in cart.items -%}
+    {%- if eligible_handles contains line.product.handle -%}
+      {%- assign eligible_count = eligible_count | plus: line.quantity -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign tier_one_quantity = settings.setup_offer_tier_1_quantity | default: 2 -%}
+  {%- assign tier_two_quantity = settings.setup_offer_tier_2_quantity | default: 4 -%}
+  {%- capture paired_handles -%}{%- for line in cart.items -%}{% render 'setup-offer-map', product_handle: line.product.handle %}|{%- endfor -%}{%- endcapture -%}
+  {%- assign browse_handles = '65w-gan-usb-c-pd-wall-charger|duraguard-usb-c-right-angled-charge-sync-100w-1-2-meter-cable|high-speed-hdmi-premium-certified-4k-60hz-cable|ultimatepower-120w-gan-usb-c-pd-wall-charger|ultra-hd-high-speed-certified-hdmi-8k-60hz-cable' -%}
+  {%- assign mapping = paired_handles | append: browse_handles | split: '|' | uniq -%}
+  {%- capture cards -%}
+      {%- for handle in mapping -%}
+        {%- if shown >= 3 -%}{%- break -%}{%- endif -%}
+        {%- if handle == blank -%}{%- continue -%}{%- endif -%}
+        {%- assign present = false -%}
+        {%- for existing in cart.items -%}
+          {%- if existing.product.handle == handle -%}{%- assign present = true -%}{%- endif -%}
+        {%- endfor -%}
+        {%- if present -%}{%- continue -%}{%- endif -%}
+        {%- assign accessory = all_products[handle] -%}
+        {%- assign token = accessory.id | prepend: '|' | append: '|' -%}
+        {%- unless seen contains token -%}
+          {%- if accessory != blank and accessory.available -%}
+            {%- assign seen = seen | append: accessory.id | append: '|' -%}
+            {%- assign shown = shown | plus: 1 -%}
+            <article class="setup-offer__item" data-setup-card>
+              {% if accessory.featured_image %}{{ accessory.featured_image | image_url: width: 320 | image_tag: loading: 'lazy', width: 80, height: 80, alt: accessory.title }}{% endif %}
+              <div><a href="{{ accessory.url }}" aria-label="{{ accessory.title | escape }}">{% render 'setup-offer-title', product: accessory %}</a><p>{{ accessory.price | money }}{% unless accessory.price_varies == false %} and up{% endunless %}</p></div>
+              {% if accessory.has_only_default_variant %}
+                <button type="button" data-setup-add="{{ accessory.selected_or_first_available_variant.id }}" aria-label="Add {{ accessory.title | escape }}">Add</button>
+              {% else %}
+                <a class="setup-offer__choose" href="{{ accessory.url }}">Choose options</a>
+              {% endif %}
+            </article>
+          {%- endif -%}
+        {%- endunless -%}
+      {%- endfor -%}
+  {%- endcapture -%}
+  {%- if eligible_count > 0 -%}
+    <section class="setup-offer" aria-label="Complete your setup" data-setup-offer>
+      
+      <h2>Complete Your Setup</h2>
+      
+      {% if settings.setup_offer_preview %}
+        <div class="setup-offer__tiers">
+          <div class="setup-offer__tier">
+            <span class="setup-offer__tier-label">{{ tier_one_quantity }} extra items</span>
+            <strong>{{ settings.setup_offer_tier_1_percent | default: 10 }}<small>% off</small></strong>
+          </div>
+          <div class="setup-offer__tier">
+            <span class="setup-offer__tier-label">{{ tier_two_quantity }} extra items</span>
+            <strong>{{ settings.setup_offer_tier_2_percent | default: 20 }}<small>% off</small></strong>
+          </div>
+        </div>
+
+      {% endif %}
+      <div class="setup-offer__products">{{ cards }}</div>
+      {% if settings.setup_offer_preview %}
+        <details class="setup-offer__terms">
+          <summary>Offer details</summary>
+          <p>Buy one eligible item at full price and add {{ tier_one_quantity }} eligible items for {{ settings.setup_offer_tier_1_percent | default: 10 }}% off those items, or {{ tier_two_quantity }} for {{ settings.setup_offer_tier_2_percent | default: 20 }}% off. Discounts apply to the lowest-priced eligible items, once per order. Offers cannot be combined. Changing your cart can change which items receive the discount. Check each accessory’s compatibility before adding.</p>
+        </details>
+      {% endif %}
+      <p role="status" aria-live="polite" data-setup-status></p>
+    </section>
+  {%- endif -%}
+{%- endif -%}

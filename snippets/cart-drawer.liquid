@@ -33,6 +33,8 @@
       {% if cart.item_count > 0 %}
         {% render 'free-shipping-bar' %}
         {% render 'cart-drawer-items' %}
+        {% render 'cart-setup-offer' %}
+        {% render 'cart-trust-strip' %}
       {% else %}
         {% render 'cart-drawer-empty' %}
       {% endif %}

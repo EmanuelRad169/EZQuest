@@ -39,40 +39,42 @@
   function refreshDrawerContents(callback) {
     setBodyLoading(true);
 
-    fetch(EZRoutes.cart + '?sections=cart-drawer-body,cart-drawer-footer')
+    return fetch(EZRoutes.cart + '?sections=cart-drawer-body,cart-drawer-footer')
       .then(function (res) {
         if (!res.ok) throw new Error('sections fetch failed');
         return res.json();
       })
       .then(function (data) {
         var parser = new DOMParser();
+        var bodyDoc = parser.parseFromString(data['cart-drawer-body'] || '', 'text/html');
+        var footerDoc = parser.parseFromString(data['cart-drawer-footer'] || '', 'text/html');
+        var inner = bodyDoc.querySelector('.cart-drawer__body');
+        var inner2 = footerDoc.querySelector('.cart-drawer__footer');
+        if (!inner || !inner2) throw new Error('cart sections missing');
 
         var bodyEl = document.getElementById('cart-drawer-body');
-        if (bodyEl && data['cart-drawer-body']) {
-          var doc = parser.parseFromString(data['cart-drawer-body'], 'text/html');
-          var inner = doc.querySelector('.cart-drawer__body');
-          if (inner) bodyEl.innerHTML = inner.innerHTML;
-        }
+        if (bodyEl) bodyEl.innerHTML = inner.innerHTML;
 
         var footerEl = document.getElementById('cart-drawer-footer');
-        if (footerEl && data['cart-drawer-footer']) {
-          var doc2 = parser.parseFromString(data['cart-drawer-footer'], 'text/html');
-          var inner2 = doc2.querySelector('.cart-drawer__footer');
-          if (inner2) footerEl.innerHTML = inner2.innerHTML;
-        }
+        if (footerEl) footerEl.innerHTML = inner2.innerHTML;
 
         // Update global cart count badges (header icon etc.)
         return fetch(EZRoutes.cart + '.js');
       })
-      .then(function (res) { return res.json(); })
+      .then(function (res) {
+        if (!res.ok) throw new Error('cart count fetch failed');
+        return res.json();
+      })
       .then(function (cart) {
         var countEl = document.getElementById('cart-drawer-count');
         if (countEl) countEl.textContent = '(' + cart.item_count + ')';
         updateCartBadges(cart);
         if (typeof callback === 'function') callback(cart);
+        return true;
       })
       .catch(function (err) {
         console.error('[EZCartDrawer] refresh error', err);
+        return false;
       })
       .finally(function () {
         setBodyLoading(false);
@@ -97,7 +99,7 @@
 
   /* Refresh content then open — called by PDP after successful ATC */
   window.refreshAndOpenCartDrawer = function () {
-    refreshDrawerContents(function () {
+    return refreshDrawerContents(function () {
       window.openCartDrawer();
     });
   };

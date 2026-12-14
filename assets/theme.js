@@ -999,6 +999,7 @@ function findDrawerController(target) {
 
 function openDrawer(target, controller) {
   window.clearTimeout(target._drawerTimer);
+  if (controller) target._drawerController = controller;
   target.hidden = false;
   document.body.style.overflow = 'hidden';
   document.body.classList.add('drawer-open');
@@ -1049,7 +1050,7 @@ function closeDrawer(target, controller) {
   document.body.style.overflow = '';
   document.body.classList.remove('drawer-open');
 
-  const resolvedController = controller || findDrawerController(target);
+  const resolvedController = controller || target._drawerController || findDrawerController(target);
   if (resolvedController) {
     resolvedController.setAttribute('aria-expanded', 'false');
     // Return focus to the opener when focus was inside the drawer (keyboard/SR users).

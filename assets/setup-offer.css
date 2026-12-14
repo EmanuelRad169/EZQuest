@@ -1,0 +1,80 @@
+/* Shared offer presentation in the drawer and full cart. */
+.setup-offer{margin:16px 0;padding:12px;border:0;border-radius:12px;background:#f5f7fa;color:#0f172a}
+.setup-offer h2{font-size:17px;line-height:1.3;margin:0 0 4px}
+.setup-offer :focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}
+.setup-offer [data-setup-status]:empty{display:none}
+.setup-offer [data-setup-status]{font-size:12px;margin:8px 0 0}
+.setup-offer__terms{margin-top:6px;font-size:11px;line-height:1.5;color:#475569}
+.setup-offer__terms summary{width:fit-content;padding:4px 0;cursor:pointer}
+.setup-offer__terms p{margin:4px 0 0}
+
+/* A single savings strip with two compact, equally weighted tiers. */
+.setup-offer__tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:8px 0 5px;padding:10px 0;background:#ffdb28;border-radius:6px}
+.setup-offer__tier{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:8px;padding:0 16px;min-width:0}
+.setup-offer__tier+.setup-offer__tier{border-left:1px solid #a38b22}
+.setup-offer__tiers strong{display:flex;align-items:baseline;gap:3px;font-size:26px;font-weight:700;line-height:1;letter-spacing:-.025em;color:#171400;white-space:nowrap}
+.setup-offer__tiers strong small{font-size:14px;font-weight:600;letter-spacing:0}
+.setup-offer__tier-label{font-size:11px;font-weight:500;color:#483d0b;line-height:1.3}
+
+/* Three visible choices; narrow screens use rows instead of a carousel. */
+.setup-offer__products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.setup-offer__item{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0;padding:8px;margin-top:4px;border:1px solid #e2e8f0;border-radius:10px;background:#fff}
+.setup-offer__item[hidden]{display:none}
+.setup-offer__item img{align-self:center;width:100%;height:80px;object-fit:contain;background:#fff;border-radius:6px}
+.setup-offer__item>div{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.setup-offer__item a{color:inherit;font-size:12px;font-weight:600;line-height:1.3;text-decoration:none;overflow-wrap:anywhere}
+.setup-offer__item p{margin:auto 0 0;padding-top:2px;font-size:13px;font-weight:700}
+.setup-offer__item button,.setup-offer__item .setup-offer__choose{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:36px;padding:8px;border:0;border-radius:6px;background:#ffdb28;color:#0f172a;font-size:13px;font-weight:600;line-height:1.25;text-align:center;cursor:pointer}
+.setup-offer__item button:disabled{opacity:.65;cursor:default}
+
+/* Keep checkout visible; larger carts retain accessible overflow. */
+.cart-drawer__panel{width:min(600px,100vw)}
+.cart-drawer__header{padding:16px 24px}
+.cart-drawer__body{padding:0 24px;min-height:0}
+.cart-drawer__footer{padding:14px 24px;gap:6px}
+.cart-drawer__subtotal{margin:0}
+.cart-drawer__tax-note{margin:0 0 8px;font-size:11px}
+.cart-drawer__continue{padding:6px;min-height:32px}
+.cart-drawer__checkout{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;min-height:48px;padding:12px 20px}
+.cart-drawer-item{padding:8px 0;gap:12px}
+.cart-drawer-item__image-link{width:60px;height:60px;flex:0 0 60px;background:#fff}
+.cart-drawer-item__image{width:60px;height:60px;object-fit:contain;background:#fff}
+.cart-page-section .cart-item-media,.cart-page-section .cart-item-image{background:#fff}
+.cart-page-section .cart-item-remove{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;text-decoration:none}
+.cart-drawer-item__bottom{justify-content:flex-start;gap:10px}
+.cart-drawer-item__bottom .cart-drawer-item__remove{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin:0;padding:6px;border:0;background:transparent;text-decoration:none;color:#64748b;border-radius:50%}
+.cart-drawer-item__bottom .cart-drawer-item__remove:hover{background:#fee2e2;color:#991b1b}
+.cart-drawer-item__bottom .cart-drawer-item__price{margin-left:auto}
+.cart-drawer-item__remove:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+.cart-drawer__body .setup-offer{padding:10px 12px;margin:8px 0 4px}
+.cart-drawer__body .cart-trust-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px 0;padding:6px 0;font-size:10px}
+
+@media(max-width:440px){
+  .cart-drawer__header,.cart-drawer__footer{padding:12px 16px}
+  .cart-drawer__body{padding:0 16px}
+  .setup-offer__tier{padding:0 8px;gap:4px}
+  .setup-offer__tiers strong{font-size:24px}
+}
+@media(max-width:380px){
+  .setup-offer__products{grid-template-columns:1fr}
+  .setup-offer__item{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:8px}
+  .setup-offer__item img{width:48px;height:48px}
+  .setup-offer__item button,.setup-offer__item .setup-offer__choose{width:auto;max-width:84px;min-height:44px}
+  .setup-offer__tiers strong{font-size:20px}
+  .setup-offer__tiers strong small{font-size:12px}
+}
+
+/* Preserve the requested dark consent appearance on Shopify's single consent UI. */
+body.template-cart .page-hero{padding-bottom:24px}
+body.template-cart .cart-summary-total{border-top:0}
+body.template-cart .page-hero__inner{padding-top:132px}
+body.template-cart .page-hero__breadcrumb{margin-bottom:8px}
+body.template-cart .page-hero__kicker{margin-bottom:8px}
+body.template-cart .page-hero__heading{font-size:clamp(2rem,4vw,3rem);margin-bottom:10px}
+@media(max-width:768px){body.template-cart .page-hero__inner{padding-top:156px}}
+
+#shopify-pc__banner{background:#101827!important;color:#fff!important;border:1px solid #334155!important;border-radius:12px!important;box-shadow:0 12px 40px #0005!important}
+#shopify-pc__banner h2,#shopify-pc__banner p,#shopify-pc__banner a{color:#fff!important}
+#shopify-pc__banner button{background:transparent!important;color:#fff!important;border-color:#64748b!important;border-radius:24px!important}
+#shopify-pc__banner #shopify-pc__banner__btn-accept{background:#ffda23!important;color:#111827!important;border-color:#ffda23!important}
+

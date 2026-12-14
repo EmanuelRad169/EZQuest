@@ -9,6 +9,8 @@
  */
 {
   "current": {
+    "setup_offer_tier_1_percent": 10,
+    "setup_offer_tier_2_percent": 20,
     "brand_tagline": "Premium connectivity solutions",
     "share_image": "shopify://shop_images/ezquest-og-default.png",
     "header_primary_menu": "main-menu",
@@ -36,6 +38,8 @@
         "disabled": false,
         "settings": {}
       }
-    }
+    },
+    "setup_offer_enabled": true,
+    "setup_offer_preview": true
   }
 }

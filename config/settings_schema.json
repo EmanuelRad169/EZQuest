@@ -131,5 +131,66 @@
         "default": "/pages/warranty"
       }
     ]
+  },
+  {
+    "name": "Complete Your Setup",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "setup_offer_enabled",
+        "label": "Enable mapped cart accessories",
+        "default": false
+      },
+      {
+        "type": "paragraph",
+        "content": "Recommendations use the reviewed product mapping. Keep the displayed tiers aligned with the active Shopify discounts."
+      },
+      {
+        "type": "checkbox",
+        "id": "setup_offer_preview",
+        "label": "Show savings tiers",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "setup_offer_tier_1_quantity",
+        "label": "Tier 1 additional items",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "default": 2,
+        "info": "Must match the active Shopify discount."
+      },
+      {
+        "type": "range",
+        "id": "setup_offer_tier_1_percent",
+        "label": "Tier 1 discount percent",
+        "min": 1,
+        "max": 50,
+        "step": 1,
+        "default": 10,
+        "info": "Must match the active Shopify discount."
+      },
+      {
+        "type": "range",
+        "id": "setup_offer_tier_2_quantity",
+        "label": "Tier 2 additional items",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "default": 4,
+        "info": "Must match the active Shopify discount."
+      },
+      {
+        "type": "range",
+        "id": "setup_offer_tier_2_percent",
+        "label": "Tier 2 discount percent",
+        "min": 1,
+        "max": 50,
+        "step": 1,
+        "default": 20,
+        "info": "Must match the active Shopify discount."
+      }
+    ]
   }
 ]

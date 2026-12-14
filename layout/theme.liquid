@@ -250,21 +250,6 @@
           wait_for_update:      500
         });
 
-        /* Restore consent immediately if already given this session */
-        (function() {
-          try {
-            var saved = localStorage.getItem('ez_cookie_consent');
-            if (saved === 'accepted') {
-              gtag('consent', 'update', {
-                analytics_storage:  'granted',
-                ad_storage:         'granted',
-                ad_user_data:       'granted',
-                ad_personalization: 'granted'
-              });
-            }
-          } catch (_) {}
-        })();
-
         gtag('js', new Date());
         gtag('config', {{ settings.ga4_measurement_id | json }}, {
           page_path: window.location.pathname,
@@ -334,10 +319,8 @@
     {% sections 'footer-group' %}
     {% render 'cart-drawer' %}
     {% render 'mobile-nav-drawer' %}
-    {{ 'cookie-consent.css' | asset_url | stylesheet_tag }}
-    {% if request.page_type == 'index' %}
-      {% render 'cookie-consent' %}
-    {% endif %}
+    {{ 'setup-offer.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'setup-offer.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'reveal.js' | asset_url }}" defer="defer"></script>
